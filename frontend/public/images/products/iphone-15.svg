@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="145" y1="40" x2="255" y2="255" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="20" fill="url(#bg)"/>
+  <rect x="142" y="34" width="116" height="230" rx="22" fill="#0F172A" stroke="#64748B" stroke-width="2.5"/>
+  <rect x="149" y="42" width="102" height="214" rx="17" fill="url(#screen)"/>
+  <!-- Dynamic Island -->
+  <rect x="180" y="49" width="40" height="10" rx="5" fill="#020617"/>
+  <!-- Glass highlights -->
+  <rect x="164" y="100" width="72" height="5" rx="2.5" fill="white" fill-opacity="0.4"/>
+  <rect x="174" y="114" width="52" height="4" rx="2" fill="white" fill-opacity="0.25"/>
+  <text x="200" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#334155">APPLE IPHONE 15</text>
+</svg>

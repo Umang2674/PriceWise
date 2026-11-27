@@ -1,0 +1,117 @@
+name: pricewise
+
+# ──────────────────────────────────────────────────────────────────────────────
+# PriceWise — Docker Compose (development + local production)
+#
+# Usage:
+#   cp .env.example .env          # fill MONGODB_URI (Atlas) or leave as-is for
+#                                 # the local mongo container, set JWT_SECRET
+#   docker compose up --build     # first run builds all images
+#   docker compose up             # subsequent runs use cached images
+#
+# After containers are up:
+#   docker compose exec backend node dist/seeds/demoCatalog.seed.js
+#   → seeds 8 demo products + 4 simulated retailers
+#
+# Ports:
+#   :3000  → Next.js frontend
+#   :5000  → Express backend API
+#   :8000  → FastAPI AI service
+#   :27017 → MongoDB (local dev; not exposed in production profile)
+# ──────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── MongoDB ────────────────────────────────────────────────────────────────
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - pricewise_mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ── AI / ML service ────────────────────────────────────────────────────────
+  ai:
+    build:
+      context: ..
+      dockerfile: infrastructure/docker/Dockerfile.ai
+    image: pricewise-ai:local
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      EMBEDDING_MODEL_NAME: ${EMBEDDING_MODEL_NAME:-sentence-transformers/all-MiniLM-L6-v2}
+      MATCH_AUTO_APPROVE_THRESHOLD: ${MATCH_AUTO_APPROVE_THRESHOLD:-0.88}
+      MATCH_REVIEW_THRESHOLD: ${MATCH_REVIEW_THRESHOLD:-0.65}
+      PYTHONUNBUFFERED: "1"
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # ── Express backend ─────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ..
+      dockerfile: infrastructure/docker/Dockerfile.backend
+    image: pricewise-backend:local
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    env_file:
+      - ../.env
+    environment:
+      NODE_ENV: production
+      # Compose service-discovery overrides .env values when running in Docker
+      MONGODB_URI: ${DOCKER_MONGODB_URI:-mongodb://mongo:27017/pricewise}
+      AI_SERVICE_URL: http://ai:8000
+      FRONTEND_URL: http://localhost:3000
+    depends_on:
+      mongo:
+        condition: service_healthy
+      ai:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:5000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ── Next.js frontend ────────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ..
+      dockerfile: infrastructure/docker/Dockerfile.frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:5000/api}
+        NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME:-PriceWise}
+    image: pricewise-frontend:local
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  pricewise_mongo:
+    driver: local

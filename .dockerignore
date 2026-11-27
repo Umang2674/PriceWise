@@ -1,0 +1,29 @@
+# Git & OS
+.git/
+.DS_Store
+Thumbs.db
+
+# Node dependencies & build artifacts
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+dist/
+**/dist/
+coverage/
+*.tsbuildinfo
+
+# Python virtualenv & caches
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local secrets & logs
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*

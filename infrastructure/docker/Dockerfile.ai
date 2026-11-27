@@ -1,0 +1,52 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Stage 1 — dependency installer (cached separately from app code)
+# ──────────────────────────────────────────────────────────────────────────────
+FROM python:3.12-slim AS deps
+WORKDIR /app
+
+# System packages needed to compile some ML dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc g++ libgomp1 && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY ai-service/requirements.txt ./
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+# Pre-download the sentence-transformer model so the container is self-contained.
+# Ensure /root/.cache exists even if offline so the final stage COPY succeeds.
+RUN mkdir -p /root/.cache && \
+    python -c "\
+from sentence_transformers import SentenceTransformer; \
+SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')" \
+  || echo 'Model pre-download skipped (no network or quota). Will download at first request.'
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Stage 2 — runtime
+# ──────────────────────────────────────────────────────────────────────────────
+FROM python:3.12-slim AS runner
+WORKDIR /app
+
+# Copy installed packages + pre-cached model
+COPY --from=deps /usr/local/lib/python3.12 /usr/local/lib/python3.12
+COPY --from=deps /usr/local/bin            /usr/local/bin
+COPY --from=deps /root/.cache              /root/.cache
+
+# Copy application source
+COPY ai-service/app ./app
+
+# Runtime environment defaults (overridden by Compose or --env)
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+ENV AI_HOST=0.0.0.0
+ENV AI_PORT=8000
+ENV EMBEDDING_MODEL_NAME=sentence-transformers/all-MiniLM-L6-v2
+ENV MATCH_AUTO_APPROVE_THRESHOLD=0.88
+ENV MATCH_REVIEW_THRESHOLD=0.65
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]

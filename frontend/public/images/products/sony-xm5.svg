@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="20" fill="url(#bg)"/>
+  <!-- Headband -->
+  <path d="M122 145 C122 82, 278 82, 278 145" stroke="#1E293B" stroke-width="16" stroke-linecap="round"/>
+  <path d="M126 142 C126 88, 274 88, 274 142" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+  <!-- Left earcup -->
+  <rect x="98" y="136" width="38" height="72" rx="19" fill="#0F172A"/>
+  <rect x="122" y="142" width="18" height="60" rx="9" fill="#334155"/>
+  <!-- Right earcup -->
+  <rect x="264" y="136" width="38" height="72" rx="19" fill="#0F172A"/>
+  <rect x="260" y="142" width="18" height="60" rx="9" fill="#334155"/>
+  <!-- Accent -->
+  <circle cx="114" cy="172" r="4" fill="#94A3B8"/>
+  <circle cx="286" cy="172" r="4" fill="#94A3B8"/>
+  <text x="200" y="266" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#334155">SONY WH-1000XM5</text>
+</svg>

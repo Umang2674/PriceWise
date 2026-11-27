@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="oled" x1="88" y1="54" x2="312" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="20" fill="url(#bg)"/>
+  <rect x="82" y="50" width="236" height="150" rx="8" fill="#090D16" stroke="#475569" stroke-width="2"/>
+  <rect x="90" y="58" width="220" height="134" rx="4" fill="url(#oled)"/>
+  <!-- ROG diagonal slash -->
+  <line x1="120" y1="175" x2="275" y2="75" stroke="white" stroke-opacity="0.35" stroke-width="3"/>
+  <path d="M52 202 H348 L334 222 H66 L52 202 Z" fill="#334155"/>
+  <rect x="145" y="207" width="110" height="4" rx="2" fill="#06B6D4" fill-opacity="0.7"/>
+  <text x="200" y="266" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#E2E8F0">ASUS ROG ZEPHYRUS G14</text>
+</svg>

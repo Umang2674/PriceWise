@@ -1,0 +1,225 @@
+{
+  "modelVersion": "pricewise-review-classifiers-v1",
+  "trainedAt": "2026-11-27T13:56:27.981378+00:00",
+  "method": "TF-IDF word unigrams/bigrams + logistic regression, trained from scratch",
+  "pretrainedWeightsUsed": false,
+  "decisionThreshold": 0.65,
+  "datasets": {
+    "synthetic_review": {
+      "source": "debojit01/fake-review-dataset",
+      "license": "MIT",
+      "rawRows": 40432,
+      "cleaning": {
+        "synthetic_review": {
+          "uniqueTexts": 40405,
+          "conflictingTextsRemoved": 0
+        },
+        "sentiment": {
+          "uniqueTexts": 40405,
+          "conflictingTextsRemoved": 2
+        }
+      }
+    },
+    "sentiment": {
+      "source": "debojit01/fake-review-dataset",
+      "license": "MIT",
+      "rawRows": 40432,
+      "cleaning": {
+        "synthetic_review": {
+          "uniqueTexts": 40405,
+          "conflictingTextsRemoved": 0
+        },
+        "sentiment": {
+          "uniqueTexts": 40405,
+          "conflictingTextsRemoved": 2
+        }
+      },
+      "labelDefinition": "rating <= 2 negative; rating 3 neutral; rating >= 4 positive"
+    },
+    "sarcasm": {
+      "source": "jokerdd0727/Sarcasm_Detection (Rishabh Misra)",
+      "license": "CC BY 4.0",
+      "rawRows": 28619,
+      "cleaning": {
+        "uniqueTexts": 28503,
+        "conflictingTextsRemoved": 0
+      },
+      "textField": "headline only; source/article URL excluded"
+    }
+  },
+  "evaluation": {
+    "synthetic_review": {
+      "datasetRows": 40405,
+      "trainRows": 32324,
+      "testRows": 8081,
+      "classCounts": {
+        "computer_generated": 20190,
+        "original": 20215
+      },
+      "accuracy": 0.9369,
+      "classificationReport": {
+        "computer_generated": {
+          "precision": 0.9495412844036697,
+          "recall": 0.9227340267459139,
+          "f1-score": 0.9359457422758101,
+          "support": 4038.0
+        },
+        "original": {
+          "precision": 0.9249458744286745,
+          "recall": 0.9510264654959188,
+          "f1-score": 0.9378048780487804,
+          "support": 4043.0
+        },
+        "accuracy": 0.9368889988862764,
+        "macro avg": {
+          "precision": 0.9372435794161721,
+          "recall": 0.9368802461209164,
+          "f1-score": 0.9368753101622953,
+          "support": 8081.0
+        },
+        "weighted avg": {
+          "precision": 0.9372359703919254,
+          "recall": 0.9368889988862764,
+          "f1-score": 0.9368758853187651,
+          "support": 8081.0
+        }
+      },
+      "confusionMatrix": [
+        [
+          3726,
+          312
+        ],
+        [
+          198,
+          3845
+        ]
+      ],
+      "confusionMatrixLabels": [
+        "computer_generated",
+        "original"
+      ]
+    },
+    "sentiment": {
+      "datasetRows": 40403,
+      "trainRows": 32322,
+      "testRows": 8081,
+      "classCounts": {
+        "negative": 4122,
+        "neutral": 3784,
+        "positive": 32497
+      },
+      "accuracy": 0.8049,
+      "classificationReport": {
+        "negative": {
+          "precision": 0.5025041736227045,
+          "recall": 0.36529126213592233,
+          "f1-score": 0.4230498945888967,
+          "support": 824.0
+        },
+        "neutral": {
+          "precision": 0.2900232018561485,
+          "recall": 0.16512549537648613,
+          "f1-score": 0.21043771043771045,
+          "support": 757.0
+        },
+        "positive": {
+          "precision": 0.8620053893064813,
+          "recall": 0.935076923076923,
+          "f1-score": 0.8970555678547709,
+          "support": 6500.0
+        },
+        "accuracy": 0.8048508847914863,
+        "macro avg": {
+          "precision": 0.5515109215951114,
+          "recall": 0.4884978935297772,
+          "f1-score": 0.5101810576271261,
+          "support": 8081.0
+        },
+        "weighted avg": {
+          "precision": 0.771766617171432,
+          "recall": 0.8048508847914863,
+          "f1-score": 0.7844023822544993,
+          "support": 8081.0
+        }
+      },
+      "confusionMatrix": [
+        [
+          301,
+          86,
+          437
+        ],
+        [
+          96,
+          125,
+          536
+        ],
+        [
+          202,
+          220,
+          6078
+        ]
+      ],
+      "confusionMatrixLabels": [
+        "negative",
+        "neutral",
+        "positive"
+      ]
+    },
+    "sarcasm": {
+      "datasetRows": 28503,
+      "trainRows": 22802,
+      "testRows": 5701,
+      "classCounts": {
+        "not_sarcastic": 14951,
+        "sarcastic": 13552
+      },
+      "accuracy": 0.8484,
+      "classificationReport": {
+        "not_sarcastic": {
+          "precision": 0.8764164305949008,
+          "recall": 0.8277591973244147,
+          "f1-score": 0.8513931888544891,
+          "support": 2990.0
+        },
+        "sarcastic": {
+          "precision": 0.8209940910670838,
+          "recall": 0.8712652157875322,
+          "f1-score": 0.8453829634931997,
+          "support": 2711.0
+        },
+        "accuracy": 0.8484476407647781,
+        "macro avg": {
+          "precision": 0.8487052608309923,
+          "recall": 0.8495122065559735,
+          "f1-score": 0.8483880761738445,
+          "support": 5701.0
+        },
+        "weighted avg": {
+          "precision": 0.8500614117455916,
+          "recall": 0.8484476407647781,
+          "f1-score": 0.8485351427302205,
+          "support": 5701.0
+        }
+      },
+      "confusionMatrix": [
+        [
+          2475,
+          515
+        ],
+        [
+          349,
+          2362
+        ]
+      ],
+      "confusionMatrixLabels": [
+        "not_sarcastic",
+        "sarcastic"
+      ]
+    }
+  },
+  "limitations": [
+    "Computer-generated versus original labels do not establish factual truth or prove fraud.",
+    "The sarcasm training set contains news headlines, not product reviews.",
+    "Predictions on live product reviews are experimental and may not generalize across domains."
+  ]
+}

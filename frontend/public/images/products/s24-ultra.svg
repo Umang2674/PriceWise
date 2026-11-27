@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+    <linearGradient id="body" x1="145" y1="36" x2="255" y2="264" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="154" y1="45" x2="246" y2="255" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="20" fill="url(#bg)"/>
+  <!-- Phone chassis -->
+  <rect x="140" y="34" width="112" height="232" rx="12" fill="url(#body)" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="146" y="42" width="100" height="216" rx="8" fill="url(#screen)"/>
+  <!-- Camera lenses & S-Pen -->
+  <circle cx="196" cy="50" r="3" fill="#0F172A"/>
+  <rect x="158" y="80" width="76" height="4" rx="2" fill="white" fill-opacity="0.35"/>
+  <rect x="158" y="92" width="52" height="4" rx="2" fill="white" fill-opacity="0.22"/>
+  <!-- Rear camera module hint / S Pen -->
+  <rect x="266" y="70" width="9" height="175" rx="4.5" fill="#64748B"/>
+  <path d="M266 70 L270.5 56 L275 70 Z" fill="#334155"/>
+  <circle cx="270.5" cy="240" r="3" fill="#94A3B8"/>
+  <text x="200" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#334155">SAMSUNG GALAXY S24 ULTRA</text>
+</svg>
