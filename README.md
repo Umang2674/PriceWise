@@ -331,5 +331,7 @@ On a product page, **Refresh live prices & ratings** queries configured live pro
 | Document | Description |
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | System design, component diagram, data flow |
-| [docs/database-schema.md](docs/database-schema.md) | All 12 MongoDB collections with field definitions |
+| [docs/database-schema.md](docs/database-schema.md) | All 13 MongoDB collections with field definitions |
 | [docs/api-documentation.md](docs/api-documentation.md) | REST API reference (all endpoints, request/response shapes) |
+| [docs/system-diagrams.md](docs/system-diagrams.md) | ER, use-case, matching, DFD, sequence, and module diagrams |
+| [docs/capstone-milestone-2.md](docs/capstone-milestone-2.md) | Milestone 2 report/PPT preparation draft |

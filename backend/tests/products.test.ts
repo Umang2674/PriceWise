@@ -1,9 +1,9 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import request from "supertest";
 import { createApp } from "../src/app.js";
 import { SearchHistory } from "../src/models/SearchHistory.model.js";
 import { ProductReview } from "../src/models/ProductReview.model.js";
-import { ProviderRegistry } from "../src/providers/ProviderRegistry.js";
+import { ProviderRegistry, providerRegistry } from "../src/providers/ProviderRegistry.js";
 import { searchLiveAcrossPlatforms } from "../src/services/liveSearch.service.js";
 import { seedDemoCatalog } from "../src/seeds/demoCatalog.seed.js";
 import { appCache } from "../src/utils/cache.js";
@@ -110,17 +110,28 @@ describe("Product Search, Discovery & Comparison API", () => {
   });
 
   it("exposes provider status and live-search endpoint transparently when no live API keys are set", async () => {
-    const statusRes = await request(app).get("/api/products/providers-status");
-    expect(statusRes.status).toBe(200);
-    expect(statusRes.body.data.hasLiveProviders).toBe(false);
-    expect(statusRes.body.data.simulatedProviders.length).toBeGreaterThan(0);
+    const simulatedProviders = providerRegistry
+      .getAll()
+      .filter((provider) => provider.isSimulated);
+    const getAllSpy = vi
+      .spyOn(providerRegistry, "getAll")
+      .mockReturnValue(simulatedProviders);
 
-    const liveRes = await request(app)
-      .post("/api/products/live-search")
-      .send({ query: "nike shoes" });
-    expect(liveRes.status).toBe(200);
-    expect(liveRes.body.data.liveConfigured).toBe(false);
-    expect(liveRes.body.data.offersSaved).toBe(0);
+    try {
+      const statusRes = await request(app).get("/api/products/providers-status");
+      expect(statusRes.status).toBe(200);
+      expect(statusRes.body.data.hasLiveProviders).toBe(false);
+      expect(statusRes.body.data.simulatedProviders.length).toBeGreaterThan(0);
+
+      const liveRes = await request(app)
+        .post("/api/products/live-search")
+        .send({ query: "nike shoes" });
+      expect(liveRes.status).toBe(200);
+      expect(liveRes.body.data.liveConfigured).toBe(false);
+      expect(liveRes.body.data.offersSaved).toBe(0);
+    } finally {
+      getAllSpy.mockRestore();
+    }
   });
 
   it("clusters and persists live multi-platform results when a live provider is registered", async () => {

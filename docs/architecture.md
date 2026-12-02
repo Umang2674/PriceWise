@@ -6,7 +6,7 @@ PriceWise is an AI-powered multi-platform price comparison and smart shopping pl
 1. **Frontend (`frontend/`)**: Next.js (App Router, React, TypeScript), Tailwind CSS, shadcn/ui, Recharts, Lucide React.
 2. **Backend API & Orchestrator (`backend/`)**: Node.js, Express.js, TypeScript, Zod validation, JWT HTTP-only cookie authentication, provider-based data collection, and cron-based alert workers.
 3. **AI/ML Service (`ai-service/`)**: Python 3.13, FastAPI, Scikit-learn, Pandas, NumPy, and Sentence Transformers for hybrid product matching, review sentiment classification, and explainable recommendations.
-4. **Database**: MongoDB Atlas via Mongoose ODM across 13 normalized and indexed collections.
+4. **Database**: MongoDB via Mongoose ODM across 13 indexed collections. Local development can use a local MongoDB or Docker Compose; deployment target is selected through `MONGODB_URI`.
 
 ## 2. Architecture Diagram
 
@@ -19,7 +19,7 @@ flowchart TB
     Jobs["Background Scheduler (Price Refresh, Alerts, Retries)"]
     Providers["Retailer Provider Layer (Amazon / Flipkart / Croma / Reliance / MockDev)"]
     AI["FastAPI AI/ML Service (SentenceTransformers, TF-IDF, Scikit-learn)"]
-    DB[("MongoDB Atlas (13 Mongoose Collections)")]
+    DB[("MongoDB (13 Mongoose Collections)")]
     Ext["Authorized Retailer APIs / Feeds / Playwright"]
 
     User <-->|"HTTPS + HttpOnly JWT Cookie"| FE

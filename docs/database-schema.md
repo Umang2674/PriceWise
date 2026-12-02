@@ -2,6 +2,8 @@
 
 All collections enable `{ timestamps: true }` unless noted as append-only.
 
+For the visual ER diagram, see [system-diagrams.md](./system-diagrams.md#entity-relationship-diagram).
+
 ## Collections
 
 1. **Users**: `name`, `email` (unique), `passwordHash` (`select: false`), `role` (`user` | `admin`), `preferences`, `resetPasswordTokenHash`, `resetPasswordExpiresAt`, `isActive`.
