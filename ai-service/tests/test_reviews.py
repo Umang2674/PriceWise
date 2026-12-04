@@ -155,3 +155,25 @@ def test_review_comparison_endpoint_returns_ranked_result():
     assert response.status_code == 200
     assert response.json()["data"]["bestProductId"] == "phone-a"
     assert response.json()["data"]["products"][0]["reviewCount"] == 850
+
+
+def test_review_comparison_exposes_up_to_twenty_safe_sample_predictions():
+    reviews = [
+        {"text": f"Battery review sample {index}", "rating": index % 5 + 1}
+        for index in range(25)
+    ]
+    result = compare_products(
+        [
+            {
+                "productId": "phone",
+                "name": "Phone",
+                "currentPrice": 500,
+                "reviews": reviews,
+            }
+        ]
+    )
+
+    product = result["products"][0]
+    assert product["reviewAnalysis"]["analyzedCount"] == 25
+    assert len(product["sampleAnalyses"]) == 20
+    assert "Battery review sample" not in str(product["sampleAnalyses"])

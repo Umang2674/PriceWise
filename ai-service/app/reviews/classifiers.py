@@ -41,6 +41,24 @@ def _class_probabilities(model: Any, texts: list[str]) -> list[dict[str, float]]
     ]
 
 
+def _tfidf_feature_preview(model: Any, text: str) -> dict[str, Any]:
+    vectorizer = model.named_steps["tfidf"]
+    vector = vectorizer.transform([text]).tocsr()
+    feature_names = vectorizer.get_feature_names_out()
+    ranked_features = sorted(
+        zip(vector.indices, vector.data),
+        key=lambda item: item[1],
+        reverse=True,
+    )[:6]
+    return {
+        "featureCount": int(vector.nnz),
+        "topFeatures": [
+            {"term": str(feature_names[index]), "weight": round(float(weight), 4)}
+            for index, weight in ranked_features
+        ],
+    }
+
+
 def _rating_sentiment(rating: float | None) -> str | None:
     if rating is None or not 1 <= rating <= 5:
         return None
@@ -51,7 +69,9 @@ def _rating_sentiment(rating: float | None) -> str | None:
     return "positive"
 
 
-def analyze_reviews(reviews: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def analyze_reviews(
+    reviews: list[dict[str, Any]], *, include_feature_preview: bool = False
+) -> list[dict[str, Any]]:
     texts = [str(review.get("text", "")).strip() for review in reviews]
     if not texts or any(not text for text in texts):
         raise ValueError("Each review must contain non-empty text")
@@ -77,17 +97,20 @@ def analyze_reviews(reviews: list[dict[str, Any]]) -> list[dict[str, Any]]:
             if rating_sentiment is not None
             else None
         )
-        analyses.append(
-            {
-                "sentiment": predicted_sentiment,
-                "sentimentConfidence": round(sentiment[predicted_sentiment], 4),
-                "syntheticReviewProbability": round(synthetic_score, 4),
-                "syntheticReviewLike": synthetic_score >= DECISION_THRESHOLD,
-                "sarcasmProbability": round(sarcasm_score, 4),
-                "sarcasmLikely": sarcasm_score >= DECISION_THRESHOLD,
-                "ratingSentimentMismatch": rating_mismatch,
-            }
-        )
+        analysis = {
+            "sentiment": predicted_sentiment,
+            "sentimentConfidence": round(sentiment[predicted_sentiment], 4),
+            "syntheticReviewProbability": round(synthetic_score, 4),
+            "syntheticReviewLike": synthetic_score >= DECISION_THRESHOLD,
+            "sarcasmProbability": round(sarcasm_score, 4),
+            "sarcasmLikely": sarcasm_score >= DECISION_THRESHOLD,
+            "ratingSentimentMismatch": rating_mismatch,
+        }
+        if include_feature_preview:
+            analysis["tfidfFeaturePreview"] = _tfidf_feature_preview(
+                models["sentiment"], texts[index]
+            )
+        analyses.append(analysis)
     return analyses
 
 

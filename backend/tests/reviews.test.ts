@@ -68,13 +68,16 @@ describe("Review sample import and comparison API", () => {
   it("sends a bounded review sample and current offer prices to the AI comparison service", async () => {
     const variant = await ProductVariant.findOne();
     const product = await Product.findById(variant!.productId);
-    await ProductReview.create({
-      variantId: variant!._id,
-      reviewText: "Camera is excellent",
-      rating: 5,
-      source: "approved sample",
-      contentHash: "sample-review-hash",
-    });
+    await ProductReview.create(
+      Array.from({ length: 25 }, (_, index) => ({
+        variantId: variant!._id,
+        reviewText: index === 0 ? "Camera is excellent" : `Review sample ${index}`,
+        rating: index === 0 ? 5 : index % 5 + 1,
+        source: "approved sample",
+        reviewedAt: new Date(Date.UTC(2026, 0, index === 0 ? 26 : index + 1)),
+        contentHash: `sample-review-hash-${index}`,
+      }))
+    );
 
     const retailer = await Retailer.create({
       code: "google_rating_test",
@@ -102,7 +105,7 @@ describe("Review sample import and comparison API", () => {
 
     let requestBody: {
       products: Array<{
-        reviews: Array<{ text: string }>;
+        reviews: Array<{ text: string; rating: number }>;
         ratings: Array<{ rating: number; count: number; source: string }>;
         currentPrice: number | null;
         priceIsSimulated: boolean;
@@ -127,14 +130,52 @@ describe("Review sample import and comparison API", () => {
     );
     expect(response.status).toBe(200);
     expect(response.body.data.bestProductId).toBeNull();
-    expect(requestBody?.products[0].reviews).toEqual([
-      { text: "Camera is excellent", rating: 5 },
-    ]);
+    expect(requestBody?.products[0].reviews).toHaveLength(20);
+    expect(requestBody?.products[0].reviews).toContainEqual({
+      text: "Camera is excellent",
+      rating: 5,
+    });
     expect(requestBody?.products[0].ratings).toEqual([
       { rating: 4.6, count: 1200, source: "Google Shopping" },
     ]);
     expect(requestBody?.products[0].currentPrice).toBe(1200);
     expect(requestBody?.products[0].priceIsSimulated).toBe(false);
+    vi.unstubAllGlobals();
+  });
+
+  it("proxies a single-review analysis request to the AI service", async () => {
+    vi.stubGlobal(
+      "fetch",
+      async (url: string, init?: RequestInit) => {
+        expect(url).toBe("http://localhost:8000/review-analysis");
+        expect(JSON.parse(String(init?.body))).toEqual({
+          text: "Battery lasts all day",
+          rating: 5,
+        });
+        return {
+          ok: true,
+          json: async () => ({
+            success: true,
+            data: {
+              sentiment: "positive",
+              sentimentConfidence: 0.91,
+              tfidfFeaturePreview: {
+                featureCount: 3,
+                topFeatures: [{ term: "battery", weight: 0.7 }],
+              },
+            },
+          }),
+        };
+      }
+    );
+
+    const response = await request(app)
+      .post("/api/ai/review-analysis")
+      .send({ text: "  Battery lasts all day  ", rating: 5 });
+
+    expect(response.status).toBe(200);
+    expect(response.body.data.sentiment).toBe("positive");
+    expect(response.body.data.tfidfFeaturePreview.featureCount).toBe(3);
     vi.unstubAllGlobals();
   });
 

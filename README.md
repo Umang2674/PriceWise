@@ -278,7 +278,7 @@ confidence = 0.45 × attribute_score
 
 ## Review and Price Comparison
 
-Product detail pages compare the selected product with up to five products in its category using a **small, explicitly imported review sample** and current offer prices. PriceWise does not automatically download full retailer review histories. Admins can add permitted review text from a CSV on the product page; imports are capped at 200 rows per request, deduplicated, and stored without reviewer names or profile data. Review analysis uses at most the 200 newest samples per product variant.
+Product detail pages compare the selected product with up to five products in its category using a **small review sample** and current offer prices. PriceWise does not download full retailer review histories. When explicitly requested, the SearchApi.io integration can fetch up to 20 provider-supplied Google Product review samples; admins can also import permitted review text from a CSV, capped at 200 rows per request. Samples are deduplicated and stored without reviewer names or profile data. Review comparisons analyze at most the 20 newest samples per product variant.
 
 CSV columns:
 
@@ -335,3 +335,4 @@ On a product page, **Refresh live prices & ratings** queries configured live pro
 | [docs/api-documentation.md](docs/api-documentation.md) | REST API reference (all endpoints, request/response shapes) |
 | [docs/system-diagrams.md](docs/system-diagrams.md) | ER, use-case, matching, DFD, sequence, and module diagrams |
 | [docs/capstone-milestone-2.md](docs/capstone-milestone-2.md) | Milestone 2 report/PPT preparation draft |
+| `/review-demo` | Interactive walkthrough of provider review samples, classifier outputs, and comparison scoring |

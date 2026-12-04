@@ -231,6 +231,16 @@ def compare_products(products: list[dict]) -> dict:
                         for analysis in product_analyses
                     ),
                 },
+                "sampleAnalyses": [
+                    {
+                        "sampleNumber": index + 1,
+                        "rating": float(review["rating"]),
+                        **analysis,
+                    }
+                    for index, (review, analysis) in enumerate(
+                        zip(reviews[:20], product_analyses[:20])
+                    )
+                ],
                 "reviewScore": review_score,
                 "priceScore": price_score,
                 "overallScore": overall_score,

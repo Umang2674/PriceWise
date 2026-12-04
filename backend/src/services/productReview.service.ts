@@ -17,7 +17,7 @@ export interface ReviewImportEntry {
 }
 
 const MAX_REVIEWS_PER_VARIANT = 200;
-const MAX_REVIEWS_FOR_ANALYSIS = 200;
+const MAX_REVIEWS_FOR_ANALYSIS = 20;
 
 function contentHash(variantId: string, review: ReviewImportEntry): string {
   const normalizedText = review.reviewText.trim().toLowerCase().replace(/\s+/g, " ");

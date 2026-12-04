@@ -17,6 +17,14 @@ def test_review_models_are_locally_trained_and_return_bounded_scores():
     assert 0 <= result["sarcasmProbability"] <= 1
     assert result["ratingSentimentMismatch"] in {True, False}
 
+    demo_result = TestClient(app).post(
+        "/review-analysis",
+        json={"text": "The battery lasts all day and the screen is bright.", "rating": 5},
+    )
+    feature_preview = demo_result.json()["data"]["tfidfFeaturePreview"]
+    assert feature_preview["featureCount"] > 0
+    assert feature_preview["topFeatures"]
+
 
 def test_review_analysis_endpoint_does_not_claim_to_verify_truth():
     response = TestClient(app).post(
@@ -53,4 +61,6 @@ def test_comparison_returns_only_aggregate_review_signals():
     product = result["products"][0]
     assert product["reviewAnalysis"]["analyzedCount"] == 1
     assert "syntheticReviewLikeCount" in product["reviewAnalysis"]
+    assert product["sampleAnalyses"][0]["sampleNumber"] == 1
+    assert product["sampleAnalyses"][0]["sentiment"] in {"negative", "neutral", "positive"}
     assert review_text not in str(result)

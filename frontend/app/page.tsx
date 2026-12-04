@@ -195,6 +195,12 @@ export default function HomePage() {
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>
+                <Link href="/review-demo">
+                  <Button variant="outline">
+                    See AI review demo
+                    <Sparkles className="h-4 w-4" />
+                  </Button>
+                </Link>
                 <Link href="/register">
                   <Button variant="outline">Create Free Account</Button>
                 </Link>

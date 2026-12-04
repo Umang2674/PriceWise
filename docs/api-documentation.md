@@ -105,6 +105,7 @@ Proxies to the FastAPI AI service when online and falls back locally if unavaila
 | POST | `/ai/match-products` | ⬜ | Match a variant against listings. Body: `{ variant, listings[] }` |
 | POST | `/ai/similarity` | ⬜ | Pairwise title similarity. Body: `{ left, right, brand?, ram?, storage? }` |
 | POST | `/ai/recommendations` | ⬜ | Score offers. Body: `{ offers[] }` |
+| POST | `/ai/review-analysis` | ⬜ | Proxy a single text sample and optional rating to FastAPI review classifiers; returns prediction signals and a TF-IDF feature preview. |
 
 ---
 

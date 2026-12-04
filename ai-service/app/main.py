@@ -137,7 +137,9 @@ def review_comparison(payload: ReviewComparisonRequest) -> dict:
 
 @app.post("/review-analysis")
 def review_analysis(payload: ReviewAnalysisIn) -> dict:
-    result = analyze_reviews([payload.model_dump()])[0]
+    result = analyze_reviews(
+        [payload.model_dump()], include_feature_preview=True
+    )[0]
     return {
         "success": True,
         "data": {

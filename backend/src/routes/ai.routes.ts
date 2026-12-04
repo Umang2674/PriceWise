@@ -104,4 +104,39 @@ router.post(
   })
 );
 
+router.post(
+  "/review-analysis",
+  asyncHandler(async (req, res) => {
+    const body = z
+      .object({
+        text: z.string().trim().min(1).max(3000),
+        rating: z.number().min(1).max(5).optional(),
+      })
+      .parse(req.body);
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), env.REQUEST_TIMEOUT_MS);
+    let response: Response;
+    try {
+      response = await fetch(`${env.AI_SERVICE_URL}/review-analysis`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (!response.ok) {
+      throw new Error(`AI review analysis failed with status ${response.status}`);
+    }
+    const payload = (await response.json()) as { success?: boolean; data?: unknown };
+    if (!payload.success || !payload.data) {
+      throw new Error("AI review analysis returned an invalid response");
+    }
+    sendSuccess(res, payload.data);
+  })
+);
+
 export default router;

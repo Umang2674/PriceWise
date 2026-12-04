@@ -24,6 +24,7 @@ import { cn } from "@/lib/utils";
 
 const navLinks = [
   { href: "/search", label: "Explore Deals" },
+  { href: "/review-demo", label: "AI Review Demo" },
   { href: "/dashboard", label: "Dashboard", authOnly: true },
   { href: "/wishlist", label: "Wishlist", authOnly: true },
   { href: "/alerts", label: "Price Alerts", authOnly: true },
@@ -167,6 +168,14 @@ export function Navbar() {
             >
               <Search className="h-4 w-4" />
               Explore Deals
+            </Link>
+            <Link
+              href="/review-demo"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              <Sparkles className="h-4 w-4" />
+              AI Review Demo
             </Link>
             {user ? (
               <>
